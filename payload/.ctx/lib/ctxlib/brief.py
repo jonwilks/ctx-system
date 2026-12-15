@@ -20,7 +20,7 @@ from ctxlib.save import CHECKPOINT_SUBJECT, OPEN_SUBJECT
 READ_FIRST = ("CLAUDE.md", "AGENTS.md", ".claude/CLAUDE.md")   # in a checkout; the first found
 SIBLINGS_MAX = 5
 CHANGED_MAX = 20            # paths listed under "Changed since"; the rest are counted
-# Claude Code swaps hook output over 10,000 characters for a file path and a preview (fact F4),
+# Claude Code swaps hook output over 10,000 characters for a file path and a preview,
 # so the brief never passes this, whatever brief_max_chars says.
 HARD_MAX = 9500
 CUT_LINE = "(brief cut to fit; read the pages listed above)"

@@ -312,7 +312,7 @@ def test_a_worktrees_folder_that_cannot_be_listed(wt):
     assert r.returncode == 1 and r.stderr == f"ctx: cannot read {wt.wt.parent}: Permission denied\n"
 
 
-# The branch format, and the notices and remotes of an add (plan 3, task 2).
+# The branch format, and the notices and remotes of an add.
 
 def set_config(wt, **values):
     path = wt.root / "config.json"
@@ -364,7 +364,7 @@ def test_a_checkout_with_several_remotes_and_no_origin(wt):
     assert r.stderr.strip() == f"ctx: {wt.checkout} has several remotes and none is named origin"
 
 
-# A remote branch with the name branch_format gives is not taken over (plan 4, task 4).
+# A remote branch with the name branch_format gives is not taken over.
 
 def test_a_remote_branch_with_the_threads_name_is_not_taken_over(wt):
     wt.upstream_commit("payments-api", "theirs.txt", "someone else's work\n", branch="retry-queue")

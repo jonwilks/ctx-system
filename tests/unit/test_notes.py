@@ -303,7 +303,7 @@ def test_more_citations(text, found):
     assert notes.thread_citations(text) == found
 
 
-# Plan 4: only a confirmation moves a note's `confirmed` date; an edit leaves it as it was.
+# Only a confirmation moves a note's `confirmed` date; an edit leaves it as it was.
 
 def test_an_edit_does_not_move_the_confirmed_date(lib):
     filed(lib)

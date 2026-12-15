@@ -17,7 +17,7 @@ def test_fresh_install_writes_every_key(home):
     s = json.loads(SETTINGS(home).read_text()); root = str(home.root)
     assert s["autoMemoryEnabled"] is False
     assert s["permissions"]["additionalDirectories"] == [root, str(home.tmp / "repos"), str(home.tmp / "wt")]
-    # Fact F1: `//` and the path without its leading slash, so `Read(/` + an absolute path.
+    # Measured: `//` and the path without its leading slash, so `Read(/` + an absolute path.
     assert {f"Read(/{root}/**)", f"Edit(/{root}/**)", "Bash(ctx *)"} <= set(s["permissions"]["allow"])
     for event, name in [("SessionStart", "session-start"), ("PreCompact", "pre-compact"), ("SessionEnd", "session-end")]:
         assert s["hooks"][event][0]["hooks"][0]["command"] == f"'{root}/.ctx/hooks/{name}'"
@@ -211,7 +211,7 @@ def test_defaults_are_claude_codes_user_settings_and_local_bin(home):
     assert r.stdout.splitlines() == [f"would update {home.tmp / 'ccd/settings.json'}"]
 
 
-# A hook entry that mixes our command with someone else's (deferred from Task 11).
+# A hook entry that mixes our command with someone else's.
 
 def test_a_mixed_hook_entry_keeps_their_command_and_ours_gets_its_own_entry(home):
     h = Home(home.root)

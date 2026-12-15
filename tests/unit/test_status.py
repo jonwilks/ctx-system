@@ -118,7 +118,7 @@ def test_only_the_newest_failure_and_only_one_newer_than_the_last_commit(home):
         "26-12-11-flaky-login-test  1 unsaved  checkpoint never"]
 
 
-# A failure is shown only while the thread still has uncommitted changes (plan 2, decision 8).
+# A failure is shown only while the thread still has uncommitted changes.
 
 def test_a_failure_with_nothing_left_uncommitted_is_not_shown(home):
     d = home.open("retry-queue", now="2026-12-11T09:00:00")

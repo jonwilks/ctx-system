@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ctxlib import brief, clock, gitio, labels, lint, status, threads, worktree
 
-ENTRY_MAX_LINES = 10                    # an entry page's curated lines (the spec's cap)
+ENTRY_MAX_LINES = 10                    # an entry page's curated lines
 WORD_RE = re.compile(r"[^\W\d_]{4,}")   # a word of four letters or more
 
 

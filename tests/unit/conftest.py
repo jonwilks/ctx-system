@@ -19,7 +19,7 @@ NOW = "2026-12-11T16:40:00"
 # Where an entry page's curated lines go, in a page fresh from the template.
 CURATED_PLACEHOLDER = '<!-- Up to 10 lines of "know this first" go here. -->'
 
-# H.note: the spec's note fields in order, and the values a test need not give.
+# H.note: a note's fields in order, and the values a test need not give.
 NOTE_KEYS = ("title", "summary", "repos", "domains", "kinds", "basis", "source", "tickets",
              "created", "confirmed")
 NOTE_DEFAULTS = {"repos": [], "domains": [], "kinds": [], "basis": "observed",
@@ -36,7 +36,7 @@ GITCONFIG = """\
 """
 
 # Stands in for the Herdr CLI. Records every call and keeps a workspace list
-# beside itself; the JSON shapes are the ones measured in fact F9.
+# beside itself; the JSON shapes are the ones measured from the real herdr.
 HERDR_STUB = r'''#!/usr/bin/env python3
 import json, os, sys
 
@@ -277,7 +277,7 @@ class H:
 
     def note(self, slug, body="Body.\n", **meta) -> Path:
         """Write knowledge/notes/<slug>.md, a valid note once `title`, `summary` and a
-        label are given; `meta` overrides the defaults. Keys in the spec's order."""
+        label are given; `meta` overrides the defaults. Keys in a note's order."""
         values = dict(NOTE_DEFAULTS, **meta)
         ordered = {k: values.pop(k) for k in NOTE_KEYS if k in values}
         ordered.update(values)

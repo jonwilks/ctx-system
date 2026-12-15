@@ -2,7 +2,7 @@
 
 Claude Code gives a hook JSON on stdin whose `cwd` is the session's directory, and takes what
 the hook prints as plain text: at session start it is added to the session's context, before a
-compact it becomes the compaction's instructions (fact F4). A session in a thread's worktree
+compact it becomes the compaction's instructions. A session in a thread's worktree
 belongs to that thread (Home.thread_for). For a session in none of this home's threads every
 hook does nothing.
 """
@@ -19,8 +19,8 @@ from ctxlib.errors import describe
 
 NAMES = ("session-start", "pre-compact", "session-end")
 INPUT_WAIT = 2.0            # seconds a hook waits for the end of its JSON
-# Seconds session-end waits for the home's lock. Claude Code stops the hook at 15 (fact F5,
-# Task 11's "timeout": 15); giving up first means it is never killed mid-commit, which could
+# Seconds session-end waits for the home's lock. Claude Code stops the hook at 15
+# (the "timeout" `ctx install` sets); giving up first means it is never killed mid-commit, which could
 # leave .git/index.lock behind.
 LOCK_WAIT = 8
 

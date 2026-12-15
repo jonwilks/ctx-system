@@ -103,7 +103,4 @@ CTX_LIVE=1 pytest tests/live       # real Claude Code sessions, 15 minutes, abou
 
 ## More
 
-[Guide](docs/guide.md) ·
-[Design](docs/superpowers/specs/2026-12-11-ctx-system-design.md) ·
-[Two outside reviews](docs/reviews/2026-12-13-codex-reviews.md) ·
-[MIT licence](LICENSE)
+[Guide](docs/guide.md) · [MIT licence](LICENSE)

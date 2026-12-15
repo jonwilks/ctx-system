@@ -18,7 +18,7 @@ from ctxlib.home import Home
 HOOKS = (("SessionStart", "session-start"), ("PreCompact", "pre-compact"),
          ("SessionEnd", "session-end"))
 # Seconds the session-end hook may take; Claude Code's default is 1.5, which cuts its commit
-# off (fact F5).
+# off.
 SESSION_END_TIMEOUT = 15
 # A hook command that has this in it is a ctx home's: this one's, or this one's before it
 # moved. Install replaces such commands; every other command is someone else's and stays.
@@ -65,7 +65,7 @@ def merge(settings: dict, home: Home) -> dict:
     dirs = [root, cfg["repos_root"], cfg["worktrees_root"], *cfg["repo_paths"].values()]
     _add(_part(permissions, "additionalDirectories", list, "permissions.additionalDirectories"),
          [d for d in dirs if isinstance(d, str) and d])
-    # Fact F1: `//` then the absolute path without its leading slash; a space needs no escape.
+    # Measured: `//` then the absolute path without its leading slash; a space needs no escape.
     rule_root = "//" + root.lstrip("/")
     _add(_part(permissions, "allow", list, "permissions.allow"),
          [f"Read({rule_root}/**)", f"Edit({rule_root}/**)", RUN_CTX])

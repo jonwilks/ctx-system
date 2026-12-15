@@ -36,7 +36,7 @@ SETTINGS_PARTS = (
 )
 
 
-# The live check's session (fact F6: the normal login, the fixture's own settings, never the
+# The live check's session (the normal login, the fixture's own settings, never the
 # user's), the same as the live test suite's but for --no-session-persistence, as the session
 # is thrown away with its home.
 LIVE_MODEL = "haiku"

@@ -71,7 +71,7 @@ def test_the_capture_skill_carries_the_rules_and_the_commands():
         assert gone not in skill, gone
 
 
-# The fix wave after plan 2's whole-branch review.
+# Cases added after a whole-branch review.
 
 def test_a_refused_note_is_proposed_again_from_a_new_base():
     skill = (PAYLOAD / ".claude/skills/ctx-capture/SKILL.md").read_text()
@@ -131,7 +131,7 @@ def test_the_readme_covers_setup_restore_and_the_tests():
     assert (PAYLOAD / ".ctx/VERSION").read_text() == "1.1.0\n"
 
 
-# Plan 4: only a confirmation moves a note's date; tidy takes ten notes at a time.
+# Only a confirmation moves a note's date; tidy takes ten notes at a time.
 
 def test_an_update_is_an_edit_then_a_confirmation():
     skill = " ".join((PAYLOAD / ".claude/skills/ctx-capture/SKILL.md").read_text().split())     # unwrapped

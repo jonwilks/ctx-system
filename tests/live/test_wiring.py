@@ -42,7 +42,7 @@ def test_library_and_ctx_need_no_permission(live_home):
         marker = f"checked-{secrets.token_hex(3)}"      # this attempt's own: no retry passes on another's
         t = run_claude(live_home.thread, f"Append the line '{marker}' to {note}. Then run: ctx index --check",
                        settings=live_home.settings)
-        # Only denials of library reads and edits, and of ctx commands, count (the spec's rule);
+        # Only denials of library reads and edits, and of ctx commands, count;
         # a command the model adds by itself may be denied.
         assert wiring_denials(t, live_home.root) == [] and note.read_text().rstrip().endswith(marker)
         assert any(n == "Bash" and "ctx index --check" in i.get("command", "") and not was_denied(t, i)

@@ -1,7 +1,7 @@
 """Real Claude Code sessions for the live tests, and judging a check over several of them.
 
 A session runs with the normal login and the fixture's own settings file, never the user's
-settings (fact F6), with stdin from /dev/null so Claude does not wait for it.
+settings, with stdin from /dev/null so Claude does not wait for it.
 """
 
 import json

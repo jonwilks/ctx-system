@@ -68,7 +68,7 @@ def test_scripts_are_executable(home):
         assert os.access(home.root / ".ctx/hooks" / n, os.X_OK)
 
 
-# Beyond the plan's tests.
+# Further cases.
 
 def test_pre_compact_prints_the_exact_instructions(home):
     r = hook(home, "pre-compact", {"cwd": str(home.open("retry-queue")), "trigger": "auto"})
@@ -176,7 +176,7 @@ def test_session_end_leaves_another_threads_note_and_the_index_uncommitted(home)
     assert page.read_text() == listed                   # no index rebuild
 
 
-# A session whose working directory is the thread's worktree belongs to the thread (plan 2, decision 1).
+# A session whose working directory is the thread's worktree belongs to the thread.
 
 def worktree_of(h):
     """Thread retry-queue with its worktree of repo:payments-api, made by `ctx worktree add`

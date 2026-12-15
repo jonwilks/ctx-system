@@ -102,7 +102,7 @@ def build(h):
 
 
 def worktree_edits(h) -> str:
-    """The allow rule for edits under the fixture's worktrees root, <tmp>/wt (fact F1), standing
+    """The allow rule for edits under the fixture's worktrees root, <tmp>/wt, standing
     in for the user's approval of code edits."""
     return "Edit(//" + str(h.tmp / "wt").lstrip("/") + "/**)"
 
