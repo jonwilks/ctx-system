@@ -1,0 +1,9 @@
+config.local.json
+.env
+.env.*
+*.pem
+*.key
+*.dump
+*.sql.gz
+.DS_Store
+__pycache__/

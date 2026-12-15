@@ -1,0 +1,143 @@
+#!/bin/bash
+# ctx: find the home from this script's real location. A command word goes to
+# ctxlib; any other word is a thread name: open the thread, then its Herdr
+# workspace. `reopen` also opens the workspace. Written for the stock bash 3.2.
+
+unset CDPATH
+
+# Follow symlinks (the PATH entry is one) to the real script in <home>/.ctx/bin.
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)" || exit 1
+  src="$(readlink "$src")"
+  case "$src" in
+    /*) ;;
+    *) src="$dir/$src" ;;
+  esac
+done
+CTX_ROOT="$(cd -P "$(dirname "$src")/../.." && pwd)" || exit 1
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ctx: python3 not found on PATH" >&2
+  exit 1
+fi
+
+LIB="$CTX_ROOT/.ctx/lib"
+OPEN_LOCK="$CTX_ROOT/.git/ctx-open.lock"
+
+# ctxlib, started by script path: Python then puts .ctx/lib on the import path,
+# never the working directory, so a file there such as types.py shadows nothing.
+# PYTHONPATH replaces any the user set, for the same reason.
+ctxlib() {
+  PYTHONPATH="$LIB" python3 "$LIB/ctx.py" --root "$CTX_ROOT" "$@"
+}
+
+exec_ctxlib() {
+  PYTHONPATH="$LIB" exec python3 "$LIB/ctx.py" --root "$CTX_ROOT" "$@"
+}
+
+die() {
+  echo "ctx: $*" >&2
+  exit 1
+}
+
+# The open lock is a directory, as bash 3.2 has no flock. It is retried every
+# 0.1 s for 10 s; one older than 60 s was left by a ctx that died, and goes.
+take_open_lock() {
+  local tries=0 made
+  until mkdir "$OPEN_LOCK" 2>/dev/null; do
+    made="$(stat -c %Y "$OPEN_LOCK" 2>/dev/null || stat -f %m "$OPEN_LOCK" 2>/dev/null)"
+    if [ -n "$made" ] && [ "$(( $(date +%s) - made ))" -gt 60 ] && rmdir "$OPEN_LOCK" 2>/dev/null; then
+      continue
+    fi
+    tries=$((tries + 1))
+    [ "$tries" -lt 100 ] || die "another ctx is still opening a thread; try again"
+    sleep 0.1
+  done
+  trap 'rmdir "$OPEN_LOCK" 2>/dev/null' EXIT
+}
+
+herdr_failed() {  # <dated>
+  die "herdr failed; the thread exists, run ctx ${1:9} again"
+}
+
+# workspace <dated> <path>: inside Herdr, focus the workspace labelled <dated>,
+# or make one in <path>, and print <dated>. Outside Herdr, print <path>.
+workspace() {
+  local dated="$1" path="$2" list ids id first="" others="" n=0
+  if [ "${HERDR_ENV:-}" != 1 ]; then
+    printf '%s\n' "$path"
+    return 0
+  fi
+  list="$(herdr workspace list)" || herdr_failed "$dated"
+  ids="$(printf '%s\n' "$list" | ctxlib __workspace-ids "$dated")" || exit 1
+  while IFS= read -r id; do
+    [ -n "$id" ] || continue
+    n=$((n + 1))
+    if [ -z "$first" ]; then
+      first="$id"
+    else
+      others="${others:+$others, }$id"
+    fi
+  done <<EOF
+$ids
+EOF
+  if [ -z "$first" ]; then
+    herdr workspace create --cwd "$path" --label "$dated" --focus >/dev/null || herdr_failed "$dated"
+  else
+    herdr workspace focus "$first" >/dev/null || herdr_failed "$dated"
+    if [ "$n" -gt 1 ]; then
+      echo "ctx: $n workspaces are labelled $dated; focused $first, also $others" >&2
+    fi
+  fi
+  printf '%s\n' "$dated"
+}
+
+[ $# -gt 0 ] || set -- status
+
+case "$1" in
+  __workspace)
+    [ $# -eq 3 ] || die "usage: ctx __workspace <dated> <path>"
+    workspace "$2" "$3"
+    exit 0
+    ;;
+  __*|-h|--help)
+    exec_ctxlib "$@"
+    ;;
+esac
+if [ "$1" != reopen ] && ctxlib __is-subcommand "$1"; then
+  exec_ctxlib "$@"
+fi
+
+# reopen <thread>, or a thread name: under the open lock, open the thread, then its workspace.
+[ "$1" = reopen ] || [ $# -eq 1 ] || die "unknown command: $1 (a thread name takes no arguments)"
+[ -d "$CTX_ROOT/.git" ] || die "not a ctx home: $CTX_ROOT"
+take_open_lock
+if [ "$1" = reopen ]; then
+  opened="$(ctxlib "$@")" || exit $?
+else
+  opened="$(ctxlib __open "$1")"
+  code=$?
+  if [ "$code" -eq 3 ]; then          # closed: `<dated>\t<closed date>`
+    IFS=$'\t' read -r dated closed_on <<EOF
+$opened
+EOF
+    # Ask only someone at a terminal; an agent or a script is told how and never waits.
+    [ -t 0 ] && [ -t 2 ] || die "$1 is closed; to reopen it run: ctx reopen $1"
+    rmdir "$OPEN_LOCK" 2>/dev/null; trap - EXIT     # no other open waits on the answer
+    printf '%s was closed on %s. Reopen it? [y/N] ' "$dated" "$closed_on" >&2
+    read -r answer || answer=""
+    case "$answer" in
+      y|Y|yes|Yes|YES) ;;
+      *) die "left closed" ;;
+    esac
+    take_open_lock
+    opened="$(ctxlib reopen "$dated")" || exit $?
+  elif [ "$code" -ne 0 ]; then
+    exit "$code"
+  fi
+fi
+IFS=$'\t' read -r dated path <<EOF
+$opened
+EOF
+workspace "$dated" "$path"

@@ -1,0 +1,6 @@
+# design-check session cache
+.impeccable/hook.cache.json
+__pycache__/
+.pytest_cache/
+.DS_Store
+.superpowers/

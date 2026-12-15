@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="How a session gets its context and what it writes back">
+<title>How a session gets its context and what it writes back</title>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#6e7681"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#4493f8"/></marker>
+</defs>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; fill: #f0f6fc; }
+  .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .t { font-weight: 600; font-size: 13px; }
+  .s { fill: #9198a1; }
+  .k { fill: #4493f8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .box { fill: #151b23; stroke: #3d444d; stroke-width: 1; }
+  .frame { fill: none; stroke: #3d444d; stroke-width: 1; stroke-dasharray: 4 3; }
+  .ln { fill: none; stroke: #6e7681; stroke-width: 1.25; marker-end: url(#a); }
+  .la { fill: none; stroke: #4493f8; stroke-width: 1.25; marker-end: url(#b); }
+</style>
+<rect class="frame" x="10.5" y="24.5" width="390" height="265" rx="8"/>
+<text class="s" x="22" y="16">home: one git repo</text>
+<rect class="box" x="30.5" y="44.5" width="350" height="100" rx="6"/>
+<text class="t m" x="46" y="68">threads/26-12-14-retry-queue/</text>
+<text class="m" x="46" y="96">THREAD.md</text><text class="s" x="140" y="96">state now, about 100 lines</text>
+<text class="m" x="46" y="120">LOG.md</text><text class="s" x="140" y="120">timeline, append-only</text>
+<rect class="box" x="30.5" y="169.5" width="350" height="100" rx="6"/>
+<text class="t m" x="46" y="193">knowledge/</text>
+<text class="m" x="46" y="221">repos/ domains/ kinds/</text><text class="s" x="222" y="221">one page per label</text>
+<text class="m" x="46" y="245">notes/</text><text class="s" x="222" y="245">one topic per note</text>
+<rect class="box" x="640.5" y="44.5" width="228" height="225" rx="6"/>
+<text class="t" x="754" y="146" text-anchor="middle">Claude Code session</text>
+<text class="s" x="754" y="168" text-anchor="middle">started in the thread directory</text>
+<path class="ln" d="M381 78 H639"/>
+<text x="510" y="62" text-anchor="middle">THREAD.md + brief</text>
+<text class="s" x="510" y="94" text-anchor="middle">at start, /clear and compact</text>
+<path class="la" d="M640 122 H382"/>
+<text class="k" x="510" y="138" text-anchor="middle">/ctx-checkpoint</text>
+<path class="ln" d="M381 203 H639"/>
+<text x="510" y="195" text-anchor="middle">note summaries for its labels</text>
+<path class="la" d="M640 241 H382"/>
+<text class="k" x="510" y="257" text-anchor="middle">/ctx-capture</text>
+<text class="s" x="510" y="273" text-anchor="middle">filed after you approve</text>
+</svg>

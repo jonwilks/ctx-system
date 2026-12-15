@@ -1,0 +1,24 @@
+# ctx brief: 26-11-28-PAY-1432-retry-queue
+Today: 2026-12-11
+Ticket: PAY-1432 https://jira.example.com/browse/PAY-1432
+Thread: {HOME}/threads/26-11-28-PAY-1432-retry-queue
+
+## Library: repo payments-api
+Page: {HOME}/knowledge/repos/payments-api.md
+Deploys restart every worker; nothing drains by default.
+- Retry queue drops jobs during deploy | Workers are killed before ack. | {HOME}/knowledge/notes/retry-queue-drops-jobs.md
+
+## Library: kind incident
+Page: {HOME}/knowledge/kinds/incident.md
+(1 listed above)
+
+## Repos
+- payments-api: main checkout {REPOS}/payments-api (never edit it; use a worktree)
+  Read first: {REPOS}/payments-api/CLAUDE.md
+  Worktree: none. Before changing code run: ctx worktree add payments-api
+
+## Resume
+Last checkpoint: 2026-12-10 17:02
+Last log entry: 2026-12-10 17:02 checkpoint
+  Reproduced the drop with drain off.
+Changed since: scratch/a.txt

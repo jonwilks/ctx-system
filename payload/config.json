@@ -1,0 +1,15 @@
+{
+  "repos_root": "",
+  "worktrees_root": "",
+  "branch_format": "{name}",
+  "ticket_url": "",
+  "cold_days": 120,
+  "stale_note_days": 180,
+  "idle_days": 30,
+  "note_max_lines": 60,
+  "thread_max_lines": 100,
+  "contract_max_lines": 150,
+  "file_max_bytes": 1000000,
+  "brief_max_chars": 8000,
+  "sign_commits": false
+}

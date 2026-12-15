@@ -1,0 +1,1 @@
+This session is a ctx work thread. In the summary keep, word for word: every decision made since the last checkpoint with its reason; anything ruled out and why; the current next step; work in flight (files, commands, branches); open questions; and anything meant for the To capture list. THREAD.md is reloaded after the compact, so do not restate what it already says.
